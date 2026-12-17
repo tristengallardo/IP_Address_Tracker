@@ -71,6 +71,7 @@ h1{
 .locationInfo section {
     flex: 1;
     padding: 0 32px;
+    
 }
 
 
@@ -90,7 +91,7 @@ h1{
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    
+    z-index: 1000;
 }
 
 .locationInfo h3{
@@ -99,4 +100,70 @@ h1{
     color: gray;
 }
 
+#mapDisplay{
+    height:600px;
+}
 
+@media (max-width: 900px) {
+    #search {
+        width: 70vw;
+    }
+
+    .locationInfo {
+        width: 85%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 24px;
+    }
+
+    .locationInfo section {
+        min-width: 0;
+        padding: 0 28px;
+    }
+
+    .locationInfo section + section {
+        border-left: none;
+    }
+
+    .locationInfo section:nth-child(even) {
+        border-left: 1px solid hsl(0, 0%, 85%);
+    }
+}
+
+@media (max-width: 600px) {
+    #search {
+        top: 85px;
+        width: calc(100% - 48px);
+    }
+
+    .locationInfo {
+        top: 167px;
+        width: calc(100% - 48px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+        padding: 24px 16px;
+    }
+
+    .locationInfo section,
+    .locationInfo section + section,
+    .locationInfo section:nth-child(even) {
+        width: 100%;
+        padding: 0;
+        border-left: none;
+    }
+
+    .locationInfo h3 {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin: 0 0 6px;
+    }
+
+    .locationInfo p {
+        font-size: 1.25rem;
+        overflow-wrap: anywhere;   
+    }
+}
