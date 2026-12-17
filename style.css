@@ -1,0 +1,102 @@
+body{
+    margin: 0;
+}
+
+.imageWrapper img{
+    width: 100%;
+    height: 300px;
+    display: block;
+    object-fit: cover;
+    position: relative;
+}
+
+h1{
+    position: absolute;
+    top: 2%;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+#search{
+   background-color: white;
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40vw;
+    border-radius: 10px;
+    
+    
+
+}
+
+#search form{
+    display: flex;
+}
+
+#search input{
+    flex: 1;
+    border: none;
+    outline: none;
+    border-radius: 10px 0 0 10px;
+    min-width: 0;
+    height: 58px;
+    padding: 0 24px;
+    text-align: left;
+    font-size: 19px;
+}
+
+#search button{
+    width: 58px;
+    height: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0 10px 10px 0;
+    background-color: black;   
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#search button img{
+    width: 11px;              
+    height: auto;
+}
+
+.locationInfo section {
+    flex: 1;
+    padding: 0 32px;
+}
+
+
+.locationInfo section + section {
+    border-left: 1px solid hsl(0, 0%, 85%);
+}
+
+.locationInfo {
+    background-color: white;
+    position: absolute;
+    top: 220px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    padding: 30px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    
+}
+
+.locationInfo h3{
+    font-weight: normal;
+    font-size: 18px;
+    color: gray;
+}
+
+
