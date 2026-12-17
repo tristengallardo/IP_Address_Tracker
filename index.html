@@ -16,56 +16,53 @@
 </head>
 <body>
   <div class="imageWrapper">
-  <img src="./images/pattern-bg-desktop.png">
+  <img src="./images/pattern-bg-desktop.png" alt="background image for top running header" aria-hidden="true">
   <h1>IP Address Tracker</h1>
 
-  <div id="search">
+  <div id="search" role="search">
 
-    <form>
-      <input type ="text" placeholder="Search for any IP address or domain" name="search" required>
+    <form id="search-form">
+      <input type="text" id="search-input" placeholder="Search for any IP address or domain" aria-label="Search for any IP address or domain" name="search" required>
      </input>
 
      <button type="submit">
-      <img src="./images/icon-arrow.svg">
+      <img src="./images/icon-arrow.svg" alt="arrow button to submit" aria-hidden="true">
      </button>
     </form>
     
   </div>
   
-  <div class="locationInfo" id="map">
-    <section class="ip">
+  <div class="locationInfo" role="region" aria-label="Ip address information">
+    <section class="ip" aria-labelledby="ip-label">
       <h3>IP Address</h3>
       <p id ="ip"></p>
       </section>
 
-    <section class="location">
+    <section class="location" aria-labelledby="location-label">
       <h3>Location</h3>
       <p id ="location"></p>
     </section>
 
 
 
-    <section class="timezone">
+    <section class="timezone" aria-labelledby="timezone-label">
       <h3>Timezone</h3>
       <p id ="timezone"></p>
 
     </section>
 
 
-    <section class="isp">
+    <section class="isp" aria-labelledby="isp-label">
       <h3>ISP</h3>
       <p id = "isp"></p>
     </section>
   </div>
   </div>
-  </div>
-  <div class="mapDisplay">
-    <img src="./images/gps-navigation-map-map-app-with-car-moving-towards-destination-point-free-vector.jpg">
-  </div>
+  <div class="mapDisplay" id="mapDisplay" role="region" aria-label="Map showing the location of IP address"></div>
 
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
+    Coded by <a href="#">Tristen Gallardo</a>.
   </footer>
 </body>
 </html>
