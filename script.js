@@ -109,8 +109,7 @@ function startApp() {
     trackIp(input.value.trim());
   });
 
-  // Displays user information
-  trackIp("");
+ 
 }
 
 loadLeaflet(startApp);
