@@ -2,6 +2,9 @@
 const API_KEY = "at_94Zui7vKpHDJy9eOlmihDHd5V0s1k";
 const API_URL ="https://geo.ipify.org/api/v2/country,city";
 
+// Keeps past results
+var cache ={};
+
 // loads loadleaflet
 function loadLeaflet(callback) {
   var css = document.createElement("link");
@@ -58,11 +61,11 @@ function startApp() {
     console.log(data);
 
     ipEl.textContent = data.ip;
-  locationEl.textContent =
+    locationEl.textContent =
     data.location.city + ", " + data.location.region + " " + data.location.postalCode;
-  timezoneEl.textContent = "UTC " + data.location.timezone;
+    timezoneEl.textContent = "UTC " + data.location.timezone;
 
-  if (data.isp !== "") {
+    if (data.isp !== "") {
     ispEl.textContent = data.isp;
   } else if (data.as && data.as.name) {
     ispEl.textContent = data.as.name;  
@@ -75,21 +78,29 @@ function startApp() {
 }
 
   // Fetches data from geoifpy
-  function trackIp(query) {
-    fetch(buildUrl(query))
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error("Request failed: " + response.status);
-        }
-        return response.json();
-      })
-      .then(function (data) {
-        showData(data);
-      })
-      .catch(function (error) {
-        console.log(error);
-        alert("Couldn't find that IP address or domain. Please try again.");
-      });
+  async function trackIp(query) {
+    var key = query.toLowerCase();
+
+    // If already searched, keeps value
+    if (cache[key]) {
+      showData(cache[key]);
+      return;
+    }
+
+    try {
+      var response = await fetch(buildUrl(query));
+
+      if (!response.ok) {
+        throw new Error("Request failed: " + response.status);
+      }
+
+      var data = await response.json();
+      cache[key] = data;    
+      showData(data);
+    } catch (error) {
+      console.log(error);
+      alert("Couldn't find that IP address or domain. Please try again.");
+    }
   }
 
   // Makes search form useable
